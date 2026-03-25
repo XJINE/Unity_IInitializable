@@ -9,3 +9,22 @@ You can use Package Manager or import it directly.
 ```
 https://github.com/XJINE/Unity_IInitializable.git?path=Assets/Packages/IInitializable
 ```
+
+## How to use
+
+```csharp
+public interface IInitializationState
+{
+    bool IsInitialized { get; }
+}
+
+public interface IInitializable : IInitializationState
+{
+    bool Initialize();
+}
+
+public interface IInitializable<in T> : IInitializationState
+{
+    bool Initialize(T parameter);
+}
+```
